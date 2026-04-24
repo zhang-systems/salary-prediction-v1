@@ -1,30 +1,40 @@
-# Salary Prediction - Linear Regression
+# Salary Prediction v1 - Linear Regression
 
-A beginner machine learning project that predicts salary based on years of experience using Linear Regression.
+An upgraded version of the Salary Prediction project, now using real-world data from Kaggle and Jupyter Notebook for interactive development.
+
+## What's New in v1
+
+- Replaced hand-crafted sample data with real-world Kaggle dataset (30 records)
+- Migrated from Python scripts to Jupyter Notebook for interactive analysis
+- Improved data visualizations with custom styling
+- Added detailed model evaluation with R² and MSE metrics
 
 ## Project Structure
 
 ```
-salary-prediction/
+salary-prediction-v1/
 ├── data/
-│   └── salary.csv
-├── src/
-│   ├── utils.py
-│   ├── model.py
-│   └── train.py
+│   └── Salary_Data.csv
 ├── results/
 │   └── fit.png
+├── salary_prediction.ipynb
 ├── requirements.txt
 └── README.md
 ```
 
-## What I Learned
+## Dataset
 
-- **y = mx + b**: The formula behind Linear Regression
-- **MSE (Mean Squared Error)**: How to measure model performance
-- **Gradient Descent**: How the model learns the best m and b
-- **EDA**: Visualizing data with scatter plots before training
-- **Model Evaluation**: Using R² Score and MSE to evaluate predictions
+Real-world dataset from [Kaggle](https://www.kaggle.com/datasets/rohankayan/years-of-experience-and-salary-dataset) with 30 employee records:
+- `YearsExperience`: Years of work experience (1.1 - 10.5)
+- `Salary`: Annual salary ($39,343 - $122,391)
+
+## Model Results
+
+- **Formula**: y = 9423.82 * x + 25321.58
+- **R² Score**: 0.9 (model explains 90% of salary variance)
+- **MSE**: 49,830,096.86
+
+Every additional year of experience increases salary by approximately $9,424.
 
 ## Tech Stack
 
@@ -32,13 +42,14 @@ salary-prediction/
 - **Pandas** - Data processing
 - **Matplotlib** - Data visualization
 - **Scikit-learn** - Machine learning model
+- **Jupyter Notebook** - Interactive development
 
 ## How to Run
 
 1. Clone this repository
 ```bash
-git clone https://github.com/yourusername/salary-prediction.git
-cd salary-prediction
+git clone https://github.com/zhang-systems/salary-prediction-v1.git
+cd salary-prediction-v1
 ```
 
 2. Install dependencies
@@ -46,25 +57,18 @@ cd salary-prediction
 pip install -r requirements.txt
 ```
 
-3. Run EDA (scatter plot)
+3. Run the Jupyter Notebook
 ```bash
-python src/utils.py
+jupyter notebook salary_prediction.ipynb
 ```
 
-4. Train model and visualize results
-```bash
-python src/train.py
-```
+## Notebook Workflow
 
-## Results
-
-- **R² Score**: 0.99
-- **MSE**: 2,768,616.23
-
-The model explains 99% of the variance in salary based on years of experience.
-
-## Dataset
-
-10 sample data points with two features:
-- `years_experience`: Years of work experience (1-10)
-- `salary`: Annual salary (30,000 - 80,000)
+| Cell | Description |
+|------|-------------|
+| 1 | Import libraries |
+| 2 | Load dataset |
+| 3 | EDA - Scatter plot |
+| 4 | Train model and print formula |
+| 5 | Visualize regression line |
+| 6 | Evaluate model (R², MSE) |
